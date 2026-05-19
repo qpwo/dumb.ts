@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Preact PrimeReact Demo</title>
+    <link rel="stylesheet" href="/node_modules/primereact/resources/themes/lara-light-cyan/theme.css" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)">
+    <link rel="stylesheet" href="/node_modules/primereact/resources/themes/lara-dark-cyan/theme.css" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="/node_modules/primereact/resources/primereact.min.css">
+    <link rel="stylesheet" href="/node_modules/primeicons/primeicons.css">
+    <style>
+      body { margin: 2rem; font-family: system-ui, sans-serif; background: var(--surface-ground, #f8f9fa); color: var(--text-color, #333); }
+    </style>
+</head>
+<body>
+    <h1>dumb.ts preact + primereact demo</h1>
+    <p>Using PrimeReact DataTable, passing an array of string IDs. Only the specific cell re-renders on stock change.</p>
+    <div id="app"></div>
+    <!-- Simulated server-injected state payload (eliminates client-side fetch waterfall) -->
+    <script>
+      window.__SERVER_PAYLOAD__ = Array.from({length: 200}, function(_, i) {
+        return { id: 'product:' + i, name: 'Enterprise Server v' + i, stock: 3 + (i % 8) };
+      });
+    </script>
+    <script src="./dist.js"></script>
+</body>
+</html>

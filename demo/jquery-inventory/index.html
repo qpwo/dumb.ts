@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>dumb.ts jquery inventory demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; }
+    tr.out { opacity: .45; }
+    .error { color: #b00020; margin-left: .5rem; }
+    .errors { position: fixed; right: 1rem; top: 1rem; max-width: 24rem; }
+    .errors div { background: #b00020; color: white; margin-bottom: .5rem; padding: .75rem; }
+  </style>
+</head>
+<body>
+  <h1>dumb.ts jquery inventory demo</h1>
+  <p>Open devtools and click buy. Rows patch by id. Events are delegated once.</p>
+  <input id="filter" placeholder="filter products">
+  <p id="status"></p>
+  <table>
+    <thead>
+      <tr><th>product</th><th>stock</th><th>action</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="errors" class="errors"></div>
+  <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "dumb.ts",
+  "version": "0.1.0",
+  "description": "Tiny id-addressed store for plain js/ts.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/dumb.d.ts",
+      "import": "./dist/dumb.js"
+    }
+  },
+  "types": "./dist/dumb.d.ts",
+  "scripts": {
+    "start": "npm run demo",
+    "build:demo:preact": "esbuild demo/preact-primereact/main.tsx --bundle --outfile=demo/preact-primereact/dist.js --alias:react=preact/compat --alias:react-dom=preact/compat --jsx-factory=h --jsx-fragment=Fragment",
+    "build": "tsc -p tsconfig.json && npm run build:demo:preact",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/dumb.test.js",
+    "check": "tsc -p tsconfig.test.json --noEmit && tsc -p demo/preact-primereact/tsconfig.json",
+    "demo": "npm run build && node e2e/demo-check.mjs --serve",
+    "demo:jquery": "npm run build && node e2e/demo-check.mjs --serve /demo/jquery-inventory/",
+    "demo:preact": "npm run build && node e2e/demo-check.mjs --serve /demo/preact-primereact/",
+    "e2e": "npm run build && node e2e/demo-check.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.0.0",
+    "esbuild": "0.23.0",
+    "jquery": "3.7.1",
+    "playwright": "1.45.3",
+    "preact": "10.23.1",
+    "primeicons": "7.0.0",
+    "primereact": "10.7.0",
+    "typescript": "5.5.4"
+  }
+}
