@@ -2,6 +2,7 @@
  * dumb.ts is a tiny id-addressed memory store for explicit render functions.
  * It has no runtime dependencies and works with plain DOM, jQuery, React adapters,
  * or anything else that can subscribe to string ids and repaint small DOM islands.
+ * https://raw.githubusercontent.com/qpwo/dumb.ts/refs/heads/main/src/dumb.ts
  */
 
 export type Unsub = () => void;
